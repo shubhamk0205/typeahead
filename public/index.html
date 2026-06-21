@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Typeahead</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <h1>Search&nbsp;Typeahead</h1>
+        <p class="sub">popular past searches that match your prefix — served cache-first from 3 Redis nodes</p>
+      </header>
+
+      <!-- mode toggle: basic = all-time count, trending = recency-aware (Phase 3) -->
+      <div class="modebar" role="tablist" aria-label="ranking mode">
+        <button class="mode" data-mode="basic" role="tab">Basic (by count)</button>
+        <button class="mode active" data-mode="trending" role="tab">Trending</button>
+      </div>
+
+      <div class="searchbox">
+        <div class="inputrow">
+          <input
+            id="q"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type at least 3 characters… e.g. &quot;how&quot;, &quot;new york&quot;, &quot;java&quot;"
+            aria-label="search query"
+            aria-expanded="false"
+            aria-controls="dropdown"
+          />
+          <button id="go" class="go">Search</button>
+        </div>
+        <ul id="dropdown" class="dropdown" role="listbox" hidden></ul>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="result" class="result" hidden></div>
+
+      <section class="panels">
+        <div class="panel">
+          <h2>🔥 Trending</h2>
+          <ol id="trending" class="trending"><li class="muted">loading…</li></ol>
+        </div>
+        <div class="panel">
+          <h2>📊 Live engine stats</h2>
+          <dl id="stats" class="stats"><dd class="muted">loading…</dd></dl>
+          <p class="hint">Tip: stop a Redis node (<code>docker stop typeahead-redis-2</code>) and keep typing — suggestions keep coming from the DB.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

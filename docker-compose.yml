@@ -1,0 +1,25 @@
+# Three INDEPENDENT Redis nodes — NOT a Redis Cluster.
+# The brief asks us to implement consistent hashing ourselves, so we run three
+# plain Redis servers and do the hash-ring in the app layer (Ketama-style).
+# Each container runs Redis on its internal port 6379, mapped to a distinct host port.
+services:
+  redis-1:
+    image: redis:7-alpine
+    container_name: typeahead-redis-1
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6379:6379"
+
+  redis-2:
+    image: redis:7-alpine
+    container_name: typeahead-redis-2
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6380:6379"
+
+  redis-3:
+    image: redis:7-alpine
+    container_name: typeahead-redis-3
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "6381:6379"

@@ -1,0 +1,23 @@
+{
+  "name": "typeahead",
+  "version": "1.0.0",
+  "description": "Search Typeahead HLD — Node/Express/SQLite/3x Redis (app-layer consistent hashing)",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "load-data": "node scripts/load-data.js",
+    "ring-demo": "node scripts/ring-demo.js",
+    "batch-demo": "node scripts/batch-demo.js",
+    "perf-bench": "node scripts/perf-bench.js",
+    "redis:up": "docker compose up -d",
+    "redis:down": "docker compose down"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "ioredis": "^5.4.2"
+  }
+}
